@@ -21,13 +21,25 @@ body {
 }
 
 :root {
-  --foreground-rgb: 0, 0, 0;
+  --foreground-rgb: 17, 24, 39; /* #111827 - dark gray for good contrast */
   --background-rgb: 255, 255, 255;
 }
 
+/* Force light theme for the app - charts need consistent light backgrounds */
+body {
+  color: rgb(17, 24, 39) !important; /* #111827 */
+  background: rgb(255, 255, 255) !important;
+}
+
 @media (prefers-color-scheme: dark) {
+  /* Keep light theme even in dark mode for chart visibility */
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-rgb: 0, 0, 0;
+    --foreground-rgb: 17, 24, 39; /* Keep dark text */
+    --background-rgb: 255, 255, 255; /* Keep light background */
+  }
+  
+  body {
+    color: rgb(17, 24, 39) !important;
+    background: rgb(255, 255, 255) !important;
   }
 }
